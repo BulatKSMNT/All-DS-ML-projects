@@ -1,4 +1,4 @@
-# Machine Learning From Scratch
+# Data Science & Machine Learning
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=flat-square&logo=python&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-from_scratch-013243?style=flat-square&logo=numpy&logoColor=white)
@@ -14,7 +14,9 @@
 
 Рассматриваются задачи регрессии, классификации, валидации,
 кластеризации, снижения размерности, ансамблевого обучения
-и построения нейронных сетей.
+и построения нейронных сетей. Практические проекты расширяют коллекцию
+анализом текстов, прогнозом оттока, рекомендательными системами,
+компьютерным зрением, механизмами внимания и генеративными моделями.
 
 > Репозиторий содержит учебные реализации. Собственные алгоритмы предназначены
 > для изучения математических принципов и не заменяют оптимизированные
@@ -32,7 +34,10 @@
 - предотвращение утечек данных;
 - подбор гиперпараметров;
 - сравнение собственных и библиотечных моделей;
-- работу с PyTorch и автоматическим дифференцированием.
+- работу с PyTorch, TensorFlow и автоматическим дифференцированием;
+- обработку текстов и построение рекомендательных систем;
+- обучение CNN и применение transfer learning;
+- реализацию attention и исследование генеративных моделей.
 
 ## Структура
 
@@ -46,7 +51,13 @@ All-DS-ML-projects/
 ├── ML6/             # снижение размерности
 ├── ML7/             # кластеризация
 ├── ML8/             # нейронная сеть и backpropagation
+├── ML9/             # свёрточные сети и классификация жестов
+├── ML11/            # attention и посимвольный перевод имён
+├── ML12/            # VAE, GAN и диффузионная генерация
 ├── ML_extra_Torch/  # основы PyTorch
+├── DS1/             # анализ тональности твитов
+├── DS2/             # прогноз оттока клиентов банка
+├── DS3/             # музыкальные рекомендации MySpotify
 └── README.md
 ```
 
@@ -67,7 +78,13 @@ All-DS-ML-projects/
 | [ML6](./ML6) | Снижение размерности | SVD, t-SNE, UMAP |
 | [ML7](./ML7) | Кластеризация | K-Means, DBSCAN |
 | [ML8](./ML8) | Нейронные сети с нуля | NumPy |
+| [ML9](./ML9) | Классификация изображений жестов | PyTorch, timm, OpenCV, Albumentations |
+| [ML11](./ML11) | Attention и посимвольный перевод | GRU, single-/multi-head attention, Transformer |
+| [ML12](./ML12) | Генеративные модели | VAE, GAN, GRL, DDPM, MNIST |
 | [ML extra](./ML_extra_Torch) | Основы PyTorch | PyTorch |
+| [DS1](./DS1) | Анализ тональности твитов | NLTK, TF-IDF, Naive Bayes, LogisticRegression |
+| [DS2](./DS2) | Прогноз оттока клиентов | Random Forest, Keras, TensorFlow, NumPy |
+| [DS3](./DS3) | Музыкальные рекомендации | SciPy sparse, Word2Vec, user-user, item-item |
 
 ## Проекты
 
@@ -201,6 +218,51 @@ All-DS-ML-projects/
 Цель проекта — разобраться в базовых механизмах обучения нейронных сетей
 без использования готового deep learning framework.
 
+### ML9 — Convolutional Networks and Transfer Learning
+
+Каталог: [`ML9`](./ML9) · Ноутбук: [`ml9.ipynb`](./ML9/src/ml9.ipynb)
+
+Классификация изображений жестов:
+
+- собственный Dataset и загрузка изображений через OpenCV;
+- LeNet с нуля и предобученная ResNet18 через timm;
+- Albumentations, MixUp и CutMix;
+- train/validation loop и многоклассовый ROC-AUC;
+- Test-Time Augmentation.
+
+В сохранённом ноутбуке есть ошибка отсутствующего `data/Train.csv`.
+Для повторного запуска нужны данные; достижение целевого качества текущими
+сохранёнными выводами не подтверждается.
+
+### ML11 — Attention and Character-Level Translation
+
+Каталог: [`ML11`](./ML11) · Ноутбук: [`ML11_attention.ipynb`](./ML11/src/ML11_attention.ipynb)
+
+Посимвольный перевод имён из латиницы в кириллицу:
+
+- GRU encoder-decoder;
+- собственные single-head и multi-head attention с тремя головами;
+- синусоидальное и обучаемое кодирование позиций;
+- маски паддинга, ранняя остановка и карты внимания;
+- Perplexity, Exact Match и посимвольный BLEU;
+- сравнение с Transformer и сохранение multi-head модели.
+
+### ML12 — Generative Models
+
+Каталог: [`ML12`](./ML12) · Ноутбук: [`ML12_generative.ipynb`](./ML12/src/ML12_generative.ipynb)
+
+Генерация цифр MNIST:
+
+- вывод ELBO и VAE с репараметризацией;
+- Conditional VAE;
+- GAN и Conditional GAN;
+- собственный Gradient Reversal Layer и проверка градиентов;
+- DDPM с компактной U-Net, временными эмбеддингами и EMA;
+- анализ латентного пространства, визуальные сетки и оценка генерации.
+
+Расстояние Фреше считается в признаках собственного классификатора MNIST.
+Это не стандартный Inception FID; контрольная точка GRL выбирается по validation.
+
 ### ML Extra — PyTorch Foundations
 
 Каталог: [`ML_extra_Torch`](./ML_extra_Torch)
@@ -217,12 +279,61 @@ All-DS-ML-projects/
 - собственный train/validation loop;
 - оценка модели через classification metrics.
 
+### DS1 — Tweet Sentiment Analysis
+
+Каталог: [`DS1`](./DS1) · Ноутбук: [`tweets.ipynb`](./DS1/src/tweets.ipynb)
+
+Анализ тональности твитов:
+
+- очистка дубликатов и противоречивых меток;
+- токенизация и стемминг Портера;
+- binary/count bag of words и TF-IDF;
+- сравнение Naive Bayes и LogisticRegression;
+- поиск 10 похожих пар для каждого представления.
+
+В сохранённом запуске стемминг + TF-IDF + LogisticRegression дали
+Test Accuracy **0.8850**. Результат относится к конкретному учебному архиву.
+
+### DS2 — Bank Customer Churn
+
+Каталог: [`DS2`](./DS2) · Ноутбук: [`churn.ipynb`](./DS2/src/churn.ipynb)
+
+Прогноз оттока клиентов банка:
+
+- обработка пропусков, категорий и числовых признаков;
+- DummyClassifier и Random Forest как baseline;
+- MLPClassifier, Keras и прямой проход на базовых операциях TensorFlow;
+- NumPy-нейросеть с ручным backpropagation и Adam;
+- проверка градиентов и сравнение Accuracy / ROC-AUC;
+- формирование submission с вероятностями оттока.
+
+Локальный ROC-AUC выбранной Keras-модели — **0.81601**.
+Достижение порога внешнего проверяющего 0.8183 не подтверждено.
+
+### DS3 — MySpotify Recommendation Systems
+
+Каталог: [`DS3`](./DS3) · Ноутбук: [`my_spotify.ipynb`](./DS3/src/my_spotify.ipynb)
+
+Музыкальные рекомендации:
+
+- общий топ и рейтинги по жанрам;
+- тематические подборки по частотам слов и Word2Vec;
+- разреженная user-item матрица;
+- user-user и item-item совместная фильтрация;
+- исключение известных треков и обработка новых пользователей;
+- оценка Precision@10 с удалением отложенных взаимодействий из train.
+
+В сохранённом эксперименте Precision@10: popularity — **0.0812**,
+user-user — **0.2690**, item-item — **0.2906**. Оценка проведена на 500 активных
+пользователях подвыборки из первых 50 000 пользователей.
+Реализация рекомендателей находится в [`my_spotify.py`](./DS3/src/my_spotify.py).
+
 ## Используемые технологии
 
 ### Data processing
 
 ```text
-Python, pandas, NumPy
+Python, pandas, NumPy, SciPy sparse
 ```
 
 ### Machine Learning
@@ -240,7 +351,13 @@ SHAP, Optuna
 ### Deep Learning
 
 ```text
-PyTorch
+PyTorch, torchvision, TensorFlow, Keras
+```
+
+### NLP, Recommendation and Computer Vision
+
+```text
+NLTK, Gensim / Word2Vec, OpenCV, Albumentations, timm
 ```
 
 ### Visualization
@@ -282,12 +399,15 @@ python -m venv .venv
 
 ### 3. Установите зависимости
 
-После добавления общего файла `requirements.txt`:
+Общего файла `requirements.txt` пока нет. Установите Jupyter:
 
 ```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install jupyter
 ```
+
+Зависимости для DS1–DS3, ML9, ML11 и ML12 перечислены вместе с командами
+установки в README соответствующих каталогов. Для остальных модулей
+ориентируйтесь на их README и импорты в notebook.
 
 ### 4. Запустите Jupyter
 
@@ -297,6 +417,11 @@ jupyter notebook
 
 Выберите каталог проекта и откройте соответствующий notebook.
 
+В DS1–DS3, ML9, ML11 и ML12 ноутбуки лежат в `src/`, чтобы сохранить
+ожидаемые ими пути к данным и результатам. Сначала подготовьте данные
+по README модуля. Для ML9 запускайте Jupyter из `ML9/src/`, поскольку
+его путь `data/` отсчитывается от рабочей папки ядра.
+
 ## Данные
 
 В проектах используются открытые и учебные наборы данных.
@@ -304,6 +429,26 @@ jupyter notebook
 Крупные датасеты могут отсутствовать в Git-репозитории. В таком случае
 информация о получении данных должна быть приведена в `README.md`
 соответствующего модуля.
+
+Для новых проектов:
+
+| Модуль | Необходимые данные |
+|---|---|
+| DS1 | Учебный `p00_tweets.zip` в `DS1/datasets/` или три CSV в `DS1/data/` |
+| DS2 | Учебный `p01_bank_data.zip` в `DS2/datasets/` или train/test CSV в `DS2/data/` |
+| DS3 | Каталог, история прослушиваний, жанры и musiXmatch в `DS3/datasets/` |
+| ML9 | `Train.csv` и `images/` в `ML9/src/data/` |
+| ML11 | Учебный `baby_names.csv` в `ML11/datasets/` |
+| ML12 | MNIST автоматически загружается через torchvision в `ML12/src/data/` |
+
+Учебные архивы, датасеты, готовые веса и submission-файлы в составе
+этих шести модулей не поставляются. Форматы и ожидаемые имена файлов
+указаны в README каждого проекта. Упоминания `git lfs pull` внутри
+исходных ноутбуков относятся к учебным репозиториям, где хранились данные;
+в этой коллекции данные нужно подготовить отдельно.
+
+Численные результаты в новых описаниях взяты из сохранённых выводов notebook;
+добавление проектов не сопровождалось повторным обучением моделей.
 
 Не рекомендуется добавлять в Git:
 
